@@ -459,8 +459,9 @@ if(HERO)MEDIA['__hero__']=HERO;
 
 /* ---------- estado ---------- */
 var S=load();
+if(S.rehab&&PROF==='hugo')GYM=GYM_REHAB;
 function load(){
-  var d={start:'2026-10-12',offset:0,logs:{},plan:{gym:{md1:0,md4:2,md3:3},field:[1,3,4],match:6},weeks:{},rm:{},tests:[],meas:[],perf:[],v4done:0};
+  var d={start:'2026-10-12',offset:0,logs:{},plan:{gym:{md1:0,md4:2,md3:3},field:[1,3,4],match:6},weeks:{},rm:{},tests:[],meas:[],perf:[],v4done:0,rehab:0};
   if(!GATE)try{var r=JSON.parse(localStorage.getItem(KEY)||'null');if(r&&typeof r==='object'){for(var k in d){if(r[k]!==undefined)d[k]=r[k]}}}catch(e){}
   if(!GATE&&!d.v4done){d.plan.gym={md1:0,md4:2,md3:3};for(var wk in d.weeks){if(d.weeks[wk]&&d.weeks[wk].gym&&d.weeks[wk].gym.md5!==undefined)delete d.weeks[wk]}d.v4done=1;try{localStorage.setItem(KEY,JSON.stringify(d))}catch(e){}}
   return d;
@@ -1099,6 +1100,7 @@ function vPlan(){
     '<details class="bk"><summary>Copia de seguridad</summary><p>Los datos viven solo en este navegador. Copia el texto y guárdalo para no perderlos o pasarlos a otro dispositivo.</p>'+
     '<textarea id="bk" aria-label="Copia de seguridad">'+esc(JSON.stringify(S))+'</textarea>'+
     '<div class="frow" style="margin:10px 0 16px"><button type="button" class="btn" data-a="bkcopy">Copiar</button><button type="button" class="btn" data-a="bkrestore">Restaurar</button></div></details>'+
+    (PROF==='hugo'?'<div class="frow"><button type="button" class="btn" data-a="rehab">'+(S.rehab?'Volver a mi plan de gimnasio':'Activar plan de readaptación')+'</button></div>':'')+
     (PROF?'<div class="frow"><button type="button" class="btn" data-a="logout">Cerrar sesión de '+esc(ACC[PROF].name)+'</button></div>':'')+
     notiCard()+'<div class="sec-h"><h2 class="h2">Empezar de cero</h2></div><div class="list" style="padding:14px 16px"><p class="meta" style="margin:0 0 12px">Borra sesiones, medidas, tests, días editados y 1RM guardados en este dispositivo. Los vídeos que hayas subido se mantienen.</p>'+
     (WIPE?'<div class="frow" style="margin:0"><button type="button" class="btn" style="border-color:var(--bad);color:var(--bad)" data-a="wipeok">Sí, borrar todo</button><button type="button" class="btn" data-a="wipe">Cancelar</button></div>':'<button type="button" class="btn" data-a="wipe">Borrar mis datos</button>')+'</div>';
@@ -1429,6 +1431,7 @@ document.addEventListener('click',function(ev){
     if(!tst.hop[0]&&!tst.ext[0]){toast('Rellena al menos una prueba con las dos piernas');return}
     S.tests=S.tests||[];S.tests=S.tests.filter(function(x){return x.d!==tst.d});S.tests.push(tst);save();render(false);toast('Test guardado');return}
   if(a==='edclose'){if(ev.target.closest('.modal'))return;ED=null;renderEditor();return}
+  if(a==='rehab'&&PROF==='hugo'){S.rehab=!S.rehab;S.plan=clonePlan(S.plan);S.plan.gym=S.rehab?{md1:0,md5:1,md4:3,md3:4}:{md1:0,md4:2,md3:3};GYM=S.rehab?GYM_REHAB:GYM_FUT;var m0=iso(curMon());Object.keys(S.weeks).forEach(function(k){if(k>=m0)delete S.weeks[k]});save();render(false);toast(S.rehab?'Plan de readaptación activado':'Plan de gimnasio restaurado');return}
   if(a==='gymday'){var d=Number(b.getAttribute('data-d'));var sel=[];Object.keys(S.plan.gym).forEach(function(k){if(on(S.plan.gym[k])&&S.plan.gym[k]<4)sel.push(S.plan.gym[k])});var at=sel.indexOf(d);if(at>-1)sel.splice(at,1);else sel.push(d);S.plan=clonePlan(S.plan);S.plan.gym=assignGym(sel);var mon0=iso(curMon());Object.keys(S.weeks).forEach(function(k){if(k>=mon0)delete S.weeks[k]});save();render(false);toast(sel.length?'Semana habitual actualizada':'Sin gimnasio en la semana habitual');return}
   if(a==='edwk'){var wk=b.getAttribute('data-w');ED={mon:wk,p:clonePlan(planFor(parseISO(wk)))};renderEditor();return}
   if(a==='ed'){

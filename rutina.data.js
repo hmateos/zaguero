@@ -17,7 +17,7 @@ var BLOCKS={
 var BORDER=['A','E','F','C','B','K','R'];
 
 /* Mismo esquema en las tres sesiones. Cada hueco rota entre 3 variantes cada semana. */
-var GYM={
+var GYM_FUT={
   md1:{id:'md1',dayIdx:0,md:'MD+1',name:'Torso · Fuerza',when:'Día después del partido',
     sub:'Torso pesado mientras las piernas se recuperan del partido.',
     warm:['5 min de bici o remo suave para soltar el partido','Movilidad torácica: 8 rotaciones por lado en cuadrupedia','Separaciones con banda: 2 × 15','Flexiones lentas con pausa abajo: 1 × 8','2 series de aproximación en el press'],
@@ -195,6 +195,124 @@ var GYM={
         {n:'Plancha lateral con elevación de cadera',r:'10 / lado',c:'Cuerpo en línea. Sube y baja la cadera sin rotar.'}]}
     ]}
 };
+
+/* Plan de readaptación (solo Hugo, activable en Ajustes). Mismos ids que el plan normal para no tocar la lógica. */
+var GYM_REHAB={
+  md1:{id:'md1',dayIdx:0,md:'LUN',name:'Pierna · A',when:'Lunes',
+    sub:'Pierna con cargas controladas y sin saltos. Cuádriceps e isquiotibiales, de menos a más.',
+    warm:['10 min de bici suave','Isométrico de cuádriceps: 3 × 30 s','Elevación de pierna recta tumbado: 2 × 10','Puente de glúteo: 2 × 12'],
+    slots:[
+      {b:'A',s:'Activación',f:'Prepara el cuádriceps y el glúteo antes de cargar.',sets:2,reps:'10',rest:45,v:[
+        {n:'Elevación de pierna recta tumbado',r:'10',c:'Bloquea la rodilla arriba 2 s y baja despacio.'},
+        {n:'Puente de glúteo con pausa',r:'12',c:'Sube la cadera y aguanta 2 s arriba.'},
+        {n:'Isométrico de cuádriceps con rodilla extendida',r:'30 s',c:'Aprieta la rótula hacia arriba. Sin dolor.'}]},
+      {b:'C',s:'Fuerza principal',f:'Cuádriceps fuerte con rango cómodo. La base de la readaptación.',main:true,sets:3,reps:'8',rest:90,v:[
+        {n:'Prensa de pierna a dos pies',r:'8',c:'Rango cómodo. No bloquees la rodilla arriba. Baja controlado.'},
+        {n:'Sentadilla hack en máquina',r:'8',c:'Espalda apoyada. Baja hasta donde la rodilla esté cómoda.'},
+        {n:'Sentadilla goblet a cajón',r:'8',c:'Baja hasta tocar el cajón y sube sin rebotar. Mancuerna pegada al pecho.'}]},
+      {b:'C',s:'Isquiotibiales',f:'Isquios fuertes para frenar y proteger la rodilla.',sets:3,reps:'10',rest:75,v:[
+        {n:'Curl de isquios tumbado',r:'10',c:'Lento: 3 s en la bajada.'},
+        {n:'Peso muerto rumano con mancuernas',r:'10',c:'Cadera atrás, espalda neutra y rodillas ligeramente flexionadas.'},
+        {n:'Hip thrust con barra',r:'10',c:'Empuje de cadera y pausa de 1 s arriba.'}]},
+      {b:'C',s:'Gemelos',f:'Gemelo y tobillo fuertes para la carrera y los cambios de apoyo.',sets:3,reps:'12',rest:45,v:[
+        {n:'Elevación de gemelos sentado',r:'12',c:'Pausa de 1 s arriba.'},
+        {n:'Elevación de gemelos de pie',r:'12',c:'Rango completo, despacio.'},
+        {n:'Elevación de gemelos a una pierna en escalón',r:'10 / lado',c:'Agárrate a la pared si hace falta.'}]},
+      {b:'K',s:'Core',f:'Tronco estable para transmitir la fuerza de las piernas.',sets:2,reps:'30 s',rest:45,v:[
+        {n:'Plancha frontal',r:'30 s',c:'Cuerpo en línea. Respira.'},
+        {n:'Dead bug',r:'8 / lado',c:'Lumbar pegada al suelo. Movimiento lento.'},
+        {n:'Plancha lateral',r:'25 s / lado',c:'Cadera arriba, sin caer.'}]}
+    ]},
+  md5:{id:'md5',dayIdx:1,md:'MAR',name:'Tren superior · A',when:'Martes',
+    sub:'Empuje y tirón con mancuernas y máquinas guiadas. Sin carga en la rodilla.',
+    warm:['5 min de remo o bici','Separaciones con banda: 2 × 15','Rotación externa con banda: 2 × 12','Flexiones lentas: 1 × 8'],
+    slots:[
+      {b:'A',s:'Activación',f:'Hombro y escápula listos antes de empujar.',sets:2,reps:'12',rest:30,v:[
+        {n:'Separaciones con banda',r:'15',c:'Brazos rectos. Controla la vuelta.'},
+        {n:'Rotación externa con banda',r:'12',c:'Codo pegado al cuerpo.'},
+        {n:'Flexiones lentas con pausa',r:'8',c:'Pausa de 2 s abajo.'}]},
+      {b:'C',s:'Empuje principal',f:'Pecho fuerte con empuje sin barra en la espalda.',main:true,sets:4,reps:'8',rest:90,v:[
+        {n:'Press de pecho con mancuernas',r:'8',c:'Escápulas atrás y abajo. Baja controlado.'},
+        {n:'Press inclinado con mancuernas',r:'8',c:'Banco a 30°. Codos a unos 45° del torso.'},
+        {n:'Press de pecho en máquina',r:'10',c:'Máquina guiada. Sin polea.'}]},
+      {b:'C',s:'Tirón',f:'Espalda fuerte para la postura y los choques.',sets:4,reps:'8',rest:90,v:[
+        {n:'Remo con mancuerna a un brazo',r:'10 / brazo',c:'Apoya una mano en el banco. Espalda plana.'},
+        {n:'Dominadas asistidas en máquina',r:'8',c:'Pecho a la barra sin balanceo.'},
+        {n:'Remo en máquina de pecho apoyado',r:'10',c:'Máquina guiada. Tira con los codos hacia atrás.'}]},
+      {b:'C',s:'Hombro',f:'Hombro estable y fuerte.',sets:3,reps:'10',rest:60,v:[
+        {n:'Press de hombro con mancuernas',r:'10',c:'Sentado con la espalda apoyada. No bloquees arriba del todo.'},
+        {n:'Elevaciones laterales',r:'12',c:'Hasta la altura del hombro, sin balanceo.'},
+        {n:'Pájaros con mancuernas',r:'12',c:'Inclinado, codos ligeramente flexionados.'}]},
+      {b:'C',s:'Brazos',f:'Bíceps y tríceps con control.',sets:3,reps:'12',rest:60,v:[
+        {n:'Curl de bíceps con mancuernas',r:'12',c:'Sin balancear el tronco.'},
+        {n:'Press francés con mancuerna',r:'12',c:'Codos fijos. Baja la mancuerna hacia la frente.'},
+        {n:'Curl martillo',r:'12',c:'Palmas enfrentadas. Baja despacio.'}]},
+      {b:'K',s:'Core',f:'Tronco firme en el empuje y el tirón.',sets:2,reps:'10',rest:45,v:[
+        {n:'Dead bug',r:'8 / lado',c:'Lumbar pegada al suelo.'},
+        {n:'Plancha frontal',r:'30 s',c:'Cuerpo en línea.'},
+        {n:'Plancha lateral',r:'25 s / lado',c:'Cadera arriba, sin caer.'}]}
+    ]},
+  md4:{id:'md4',dayIdx:3,md:'JUE',name:'Pierna · B',when:'Jueves',
+    sub:'Segunda sesión de pierna: más trabajo unilateral y de isquios, sin saltos.',
+    warm:['5 min de bici','Sentadilla isométrica en pared: 2 × 30 s','Puente de glúteo: 2 × 12','Pasos laterales con minibanda: 2 × 10'],
+    slots:[
+      {b:'A',s:'Activación',f:'Glúteo y cuádriceps despiertos antes de cargar.',sets:2,reps:'12',rest:30,v:[
+        {n:'Pasos laterales con minibanda',r:'10 / lado',c:'Rodillas ligeramente flexionadas.'},
+        {n:'Clamshell con banda',r:'12 / lado',c:'Tumbado de lado, sin mover la pelvis.'},
+        {n:'Puente de glúteo con pausa',r:'12',c:'Pausa de 2 s arriba.'}]},
+      {b:'C',s:'Fuerza principal',f:'Cuádriceps y glúteo con cargas moderadas y técnica limpia.',main:true,sets:3,reps:'8',rest:90,v:[
+        {n:'Sentadilla goblet a cajón',r:'8',c:'Baja hasta el cajón y sube sin rebotar.'},
+        {n:'Prensa a una pierna',r:'8 / lado',c:'Rango cómodo. Empuja con el talón.'},
+        {n:'Sentadilla hack en máquina',r:'8',c:'Espalda apoyada. Rango cómodo.'}]},
+      {b:'C',s:'Unilateral',f:'Equilibrio y fuerza por pierna.',sets:3,reps:'10 / lado',rest:75,v:[
+        {n:'Step-up bajo con mancuernas',r:'10 / lado',c:'Cajón bajo. Sube con el pie de apoyo y baja despacio.'},
+        {n:'Extensión de cuádriceps de 0 a 60°',r:'12',c:'Máquina guiada. Sube sin bloquear.'},
+        {n:'Desplante estático con mancuernas',r:'8 / lado',c:'Paso corto. Torso recto.'}]},
+      {b:'C',s:'Isquiotibiales',f:'Isquios fuertes para frenar y proteger la rodilla.',sets:3,reps:'10',rest:75,v:[
+        {n:'Curl de isquios de pie en máquina',r:'10',c:'Lento. Sin balanceo.'},
+        {n:'Peso muerto rumano con mancuernas',r:'10',c:'Cadera atrás y espalda neutra.'},
+        {n:'Curl de isquios tumbado',r:'10',c:'3 s en la bajada.'}]},
+      {b:'C',s:'Gemelos',f:'Gemelo fuerte para la carrera.',sets:3,reps:'12',rest:45,v:[
+        {n:'Elevación de gemelos de pie',r:'12',c:'Rango completo.'},
+        {n:'Elevación de gemelos sentado',r:'12',c:'Pausa de 1 s arriba.'},
+        {n:'Elevación de gemelos a una pierna en escalón',r:'10 / lado',c:'Agárrate a la pared si hace falta.'}]},
+      {b:'K',s:'Core',f:'Tronco estable y rotación controlada.',sets:2,reps:'8 / lado',rest:45,v:[
+        {n:'Bird dog',r:'8 / lado',c:'Espalda neutra. Movimiento lento.'},
+        {n:'Plancha lateral',r:'25 s / lado',c:'Cadera arriba.'},
+        {n:'Dead bug',r:'8 / lado',c:'Lumbar pegada al suelo.'}]}
+    ]},
+  md3:{id:'md3',dayIdx:4,md:'VIE',name:'Tren superior · B',when:'Viernes',
+    sub:'Segunda sesión de tren superior, con más trabajo de espalda y brazos.',
+    warm:['5 min de remo o bici','Separaciones con banda: 2 × 15','Flexiones lentas: 1 × 8'],
+    slots:[
+      {b:'A',s:'Activación',f:'Hombro y escápula listos.',sets:2,reps:'12',rest:30,v:[
+        {n:'Separaciones con banda',r:'15',c:'Brazos rectos.'},
+        {n:'Rotación externa con banda',r:'12',c:'Codo pegado al cuerpo.'},
+        {n:'Flexiones lentas con pausa',r:'8',c:'Pausa de 2 s abajo.'}]},
+      {b:'C',s:'Empuje principal',f:'Pecho con barra o mancuernas, rango cómodo.',main:true,sets:4,reps:'8',rest:90,v:[
+        {n:'Press de banca con mancuernas',r:'8',c:'Escápulas atrás. Baja controlado.'},
+        {n:'Press de banca con barra',r:'8',c:'Pies clavados. Baja a un ritmo constante.'},
+        {n:'Flexiones con pies elevados',r:'10',c:'Cuerpo rígido. Baja despacio.'}]},
+      {b:'C',s:'Tirón',f:'Espalda fuerte para aguantar empujones y agarrar.',sets:4,reps:'6-8',rest:90,v:[
+        {n:'Dominadas negativas',r:'5',c:'Bajada de 4 s. Sube con ayuda de las piernas.'},
+        {n:'Remo con barra inclinado',r:'8',c:'Torso a unos 45°. Espalda plana.'},
+        {n:'Remo en máquina de pecho apoyado',r:'10',c:'Máquina guiada. Codos atrás.'}]},
+      {b:'C',s:'Hombro',f:'Hombro estable y fuerte.',sets:3,reps:'10',rest:60,v:[
+        {n:'Elevación frontal con mancuerna',r:'10',c:'Hasta la altura de los ojos, sin balanceo.'},
+        {n:'Pájaros con mancuernas',r:'12',c:'Inclinado, codos ligeramente flexionados.'},
+        {n:'Elevaciones laterales',r:'12',c:'Controla la bajada.'}]},
+      {b:'C',s:'Brazos',f:'Bíceps y tríceps con control.',sets:3,reps:'10',rest:60,v:[
+        {n:'Curl con barra',r:'10',c:'Codos pegados al cuerpo.'},
+        {n:'Fondos en banco',r:'10',c:'Codos hacia atrás, no hacia fuera.'},
+        {n:'Curl concentrado',r:'12',c:'Sentado, codo apoyado en el muslo.'}]},
+      {b:'K',s:'Core',f:'Tronco firme en el empuje y el tirón.',sets:2,reps:'8 / lado',rest:45,v:[
+        {n:'Dead bug',r:'8 / lado',c:'Lumbar pegada al suelo.'},
+        {n:'Bird dog',r:'8 / lado',c:'Espalda neutra.'},
+        {n:'Plancha frontal',r:'30 s',c:'Cuerpo en línea.'}]}
+    ]}
+};
+
+var GYM=GYM_FUT;
 
 var WEEK=[
   {t:'gym',g:'md1',md:'MD+1'},
